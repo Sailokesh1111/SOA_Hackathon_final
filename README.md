@@ -14,9 +14,9 @@ Restaurant Management System built with Spring Boot Microservices, Eureka Servic
 
 | Member | Primary Modules | Responsibilities | Feature Branch |
 |--------|-----------------|------------------|----------------|
-| **Member 1** *(Replace with Name / @github)* | `eureka-server`, `api-gateway`, `rs1` | Service Registry, API Gateway routing, JWT validation & RBAC filter, User & Authentication microservice (`rs1`) | `feature/gateway-rs1-auth` |
-| **Member 2** *(Replace with Name / @github)* | `rs2`, `postman` | Menu Catalog microservice (`rs2`), availability management, PostgreSQL schema, Postman test collection | `feature/rs2-menu-service` |
-| **Member 3** *(Replace with Name / @github)* | `rs3`, `frontend` | Order & Kitchen Execution microservice (`rs3`), OpenFeign client integration with `rs2`, React + Vite frontend (`frontend`) | `feature/rs3-order-frontend` |
+| T. Sai lokesh | `eureka-server`, `api-gateway`, `rs1` | Service Registry, API Gateway routing, JWT validation & RBAC filter, User & Authentication microservice (`rs1`) | `feature/gateway-rs1-auth` |
+| G. Yaswanth Adithya Reddy | `rs2`, `postman` | Menu Catalog microservice (`rs2`), availability management, PostgreSQL schema, Postman test collection | `feature/rs2-menu-service` |
+| Mokshith| `rs3`, `frontend` | Order & Kitchen Execution microservice (`rs3`), OpenFeign client integration with `rs2`, React + Vite frontend (`frontend`) | `feature/rs3-order-frontend` |
 
 ## Branching & Git Workflow
 - `main`: Protected integration branch (always buildable via `.\mvnw.bat package`).
