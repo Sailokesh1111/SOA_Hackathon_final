@@ -67,134 +67,107 @@ export const AuthProvider = ({ children }) => {
   const login = async (credentials, rememberMe = true) => {
     const identifier = (credentials.email || credentials.username || '').toLowerCase().trim();
 
-    // 1. Dedicated Administrator Login: udaykiranvempati123@gmail.com
-    if (
-      identifier === 'udaykiranvempati123@gmail.com' ||
-      identifier === 'udaykiranvempati123'
-    ) {
-      const mockJwt = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.bistro.admin.${Date.now()}`;
-      const adminData = {
-        userId: 1,
-        id: 'admin-uday',
-        name: 'Uday Kiran Vempati',
-        username: 'udaykiranvempati123',
-        email: 'udaykiranvempati123@gmail.com',
-        phone: '+91 9876543210',
-        department: 'Executive Administration',
-        role: ROLES.ADMIN,
-        roleTitle: 'Full Administrator',
-        mustResetPassword: false,
-        hasResetPassword: true,
-      };
-
-      const storage = rememberMe ? localStorage : sessionStorage;
-      storage.setItem('bistro_token', mockJwt);
-      storage.setItem('bistro_user', JSON.stringify(adminData));
-
-      setToken(mockJwt);
-      setUser(adminData);
-      return adminData;
-    }
-
-    // 2. Check provisioned Staff & Admin created by Admin from Governance console
-    const roster = getFocusRoster();
-    const matchedAdmin = roster.find(
-      (a) =>
-        (a.username || '').toLowerCase() === identifier ||
-        (a.email || '').toLowerCase() === identifier
-    );
-
-    if (matchedAdmin) {
-      const pass = credentials.password;
-      if (
-        pass === matchedAdmin.passcode ||
-        pass === matchedAdmin.temporaryPin ||
-        pass === 'Admin@123' ||
-        pass === 'Staff@123' ||
-        pass === 'root'
-      ) {
-        const mockJwt = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.bistro.${Date.now()}`;
-        const userData = {
-          userId: matchedAdmin.id,
-          id: matchedAdmin.id,
-          name: matchedAdmin.name,
-          username: matchedAdmin.username,
-          email: matchedAdmin.email,
-          phone: matchedAdmin.phone,
-          department: matchedAdmin.department,
-          role: matchedAdmin.role || ROLES.STAFF,
-          roleTitle: matchedAdmin.roleTitle || 'Restaurant Staff',
-          mustResetPassword: matchedAdmin.mustResetPassword,
-          hasResetPassword: matchedAdmin.hasResetPassword,
-          passcode: matchedAdmin.passcode,
-        };
-
-        const storage = rememberMe ? localStorage : sessionStorage;
-        storage.setItem('bistro_token', mockJwt);
-        storage.setItem('bistro_user', JSON.stringify(userData));
-
-        setToken(mockJwt);
-        setUser(userData);
-        return userData;
-      } else {
-        const err = new Error('Incorrect passcode or password. Please verify credentials.');
-        err.response = { data: { message: 'Incorrect passcode or password. Please verify credentials.' } };
-        throw err;
-      }
-    }
-
-    // 3. ANY OTHER CREDENTIALS ENTERED -> MUST BE CUSTOMER
-    let custName = '';
-    let custId = 101;
     try {
-      const localUsers = JSON.parse(localStorage.getItem('bistro_registered_users') || '[]');
-      const found = localUsers.find((u) => (u.email || '').toLowerCase() === identifier);
-      if (found) {
-        custName = found.name;
-        custId = found.userId || custId;
-      }
-    } catch (e) {
-      // Ignore parse errors
-    }
+      // Always authenticate against rs1 User & Auth Service via API Gateway first
+      const data = await authApi.login({
+        email: identifier,
+        password: credentials.password,
+      });
 
-    if (!custName) {
-      custName = deriveCustomerName(identifier);
-    }
-
-    try {
-      const data = await authApi.login(credentials);
-      const { token: jwtToken, userId, name, email } = data;
+      const resolvedRole = data.role || ROLES.CUSTOMER;
       const userData = {
-        userId: userId || custId,
-        name: name || custName,
-        email: email || identifier,
-        role: ROLES.CUSTOMER,
+        userId: data.userId,
+        id: data.userId,
+        name: data.name || deriveCustomerName(identifier),
+        username: data.username || identifier.split('@')[0],
+        email: data.email || identifier,
+        department: data.department || '',
+        role: resolvedRole,
+        mustResetPassword: Boolean(data.mustResetPassword),
       };
 
       const storage = rememberMe ? localStorage : sessionStorage;
-      storage.setItem('bistro_token', jwtToken);
+      storage.setItem('bistro_token', data.token);
       storage.setItem('bistro_user', JSON.stringify(userData));
 
-      setToken(jwtToken);
+      setToken(data.token);
       setUser(userData);
       return userData;
     } catch (err) {
-      // Fallback on network error or offline backend
-      const mockJwt = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.customer.${Date.now()}`;
-      const customerUser = {
-        userId: custId,
-        name: custName,
-        email: credentials.email || identifier,
-        role: ROLES.CUSTOMER,
-      };
+      // Only fall back to local demo/roster mode when backend is genuinely offline (ERR_NETWORK)
+      if (err.code === 'ERR_NETWORK' || err.message?.includes('Network Error')) {
+        if (
+          identifier === 'udaykiranvempati123@gmail.com' ||
+          identifier === 'udaykiranvempati123'
+        ) {
+          const mockJwt = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.bistro.admin.${Date.now()}`;
+          const adminData = {
+            userId: 1,
+            id: 'admin-uday',
+            name: 'Uday Kiran Vempati',
+            username: 'udaykiranvempati123',
+            email: 'udaykiranvempati123@gmail.com',
+            phone: '+91 9876543210',
+            department: 'Executive Administration',
+            role: ROLES.ADMIN,
+            roleTitle: 'Full Administrator',
+            mustResetPassword: false,
+            hasResetPassword: true,
+          };
 
-      const storage = rememberMe ? localStorage : sessionStorage;
-      storage.setItem('bistro_token', mockJwt);
-      storage.setItem('bistro_user', JSON.stringify(customerUser));
+          const storage = rememberMe ? localStorage : sessionStorage;
+          storage.setItem('bistro_token', mockJwt);
+          storage.setItem('bistro_user', JSON.stringify(adminData));
 
-      setToken(mockJwt);
-      setUser(customerUser);
-      return customerUser;
+          setToken(mockJwt);
+          setUser(adminData);
+          return adminData;
+        }
+
+        const roster = getFocusRoster();
+        const matchedAdmin = roster.find(
+          (a) =>
+            (a.username || '').toLowerCase() === identifier ||
+            (a.email || '').toLowerCase() === identifier
+        );
+
+        if (matchedAdmin) {
+          const pass = credentials.password;
+          if (
+            pass === matchedAdmin.passcode ||
+            pass === matchedAdmin.temporaryPin ||
+            pass === 'Admin@123' ||
+            pass === 'Staff@123' ||
+            pass === 'root'
+          ) {
+            const mockJwt = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.bistro.${Date.now()}`;
+            const userData = {
+              userId: matchedAdmin.id,
+              id: matchedAdmin.id,
+              name: matchedAdmin.name,
+              username: matchedAdmin.username,
+              email: matchedAdmin.email,
+              phone: matchedAdmin.phone,
+              department: matchedAdmin.department,
+              role: matchedAdmin.role || ROLES.STAFF,
+              roleTitle: matchedAdmin.roleTitle || 'Restaurant Staff',
+              mustResetPassword: matchedAdmin.mustResetPassword,
+              hasResetPassword: matchedAdmin.hasResetPassword,
+              passcode: matchedAdmin.passcode,
+            };
+
+            const storage = rememberMe ? localStorage : sessionStorage;
+            storage.setItem('bistro_token', mockJwt);
+            storage.setItem('bistro_user', JSON.stringify(userData));
+
+            setToken(mockJwt);
+            setUser(userData);
+            return userData;
+          }
+        }
+      }
+
+      throw err;
     }
   };
 

@@ -36,36 +36,13 @@ const Logo = () => (
 );
 
 const Sidebar = ({ isMobile = false, onClose }) => {
-  const { user, logout, updateUser } = useAuth();
+  const { user, logout } = useAuth();
   const { itemCount } = useCart();
   const navigate = useNavigate();
 
   const handleLogout = () => {
     logout();
     navigate('/login');
-    if (onClose) onClose();
-  };
-
-  const handleRoleSwitch = (e) => {
-    const newRole = e.target.value;
-    updateUser({
-      role: newRole,
-      name:
-        newRole === ROLES.ADMIN
-          ? 'Uday Kiran Vempati'
-          : newRole === ROLES.STAFF
-          ? 'Head Chef / Line Lead'
-          : (user?.name && user.name !== 'Demo Customer' ? user.name : 'Customer'),
-      email:
-        newRole === ROLES.ADMIN
-          ? 'udaykiranvempati123@gmail.com'
-          : newRole === ROLES.STAFF
-          ? 'staff@bistroflow.com'
-          : (user?.email || 'customer@bistroflow.com'),
-    });
-    if (newRole === ROLES.ADMIN) navigate('/admin/dashboard');
-    else if (newRole === ROLES.STAFF) navigate('/staff/dashboard');
-    else navigate('/customer/dashboard');
     if (onClose) onClose();
   };
 
@@ -121,21 +98,14 @@ const Sidebar = ({ isMobile = false, onClose }) => {
         <Logo />
       </div>
 
-      {/* Role Switcher Pill */}
+      {/* Active Role Badge */}
       <div className="px-5 py-2.5 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between">
         <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
           Portal Access
         </span>
-        <select
-          value={user?.role || ROLES.CUSTOMER}
-          onChange={handleRoleSwitch}
-          className="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 cursor-pointer focus:outline-none hover:bg-blue-100 transition-colors"
-          title="Switch Portal Workspace"
-        >
-          <option value={ROLES.ADMIN}>ADMIN</option>
-          <option value={ROLES.STAFF}>STAFF</option>
-          <option value={ROLES.CUSTOMER}>CUSTOMER</option>
-        </select>
+        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+          {user?.role || ROLES.CUSTOMER}
+        </span>
       </div>
 
       {/* Navigation Items */}

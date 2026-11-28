@@ -45,8 +45,10 @@ const AdminOrders = () => {
 
     window.addEventListener('bistro_orders_changed', handleSync);
     window.addEventListener('storage', handleSync);
+    const interval = setInterval(fetchOrders, 8000);
 
     return () => {
+      clearInterval(interval);
       window.removeEventListener('bistro_orders_changed', handleSync);
       window.removeEventListener('storage', handleSync);
     };

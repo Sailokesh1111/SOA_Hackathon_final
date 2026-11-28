@@ -163,8 +163,7 @@ export const orderApi = {
     try {
       const response = await api.get(`/api/orders/user/${userId}`);
       const data = Array.isArray(response.data) ? response.data : [];
-      if (data.length > 0) return data.map(normalizeOrder);
-      return getLocalOrders().filter((o) => !userId || String(o.userId) === String(userId)).map(normalizeOrder);
+      return data.map(normalizeOrder);
     } catch (err) {
       if (err.code === 'ERR_NETWORK' || err.message?.includes('Network Error')) {
         const orders = getLocalOrders();
@@ -178,8 +177,7 @@ export const orderApi = {
     try {
       const response = await api.get('/api/orders');
       const data = Array.isArray(response.data) ? response.data : [];
-      if (data.length > 0) return data.map(normalizeOrder);
-      return getLocalOrders().map(normalizeOrder);
+      return data.map(normalizeOrder);
     } catch (err) {
       if (err.code === 'ERR_NETWORK' || err.message?.includes('Network Error')) {
         const orders = getLocalOrders();

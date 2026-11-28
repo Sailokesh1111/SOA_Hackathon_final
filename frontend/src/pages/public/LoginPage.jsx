@@ -454,18 +454,37 @@ const LoginPage = () => {
               </Button>
             </form>
 
-            {/* Real-time Enterprise Access Guide */}
-            <div className="mt-8 pt-6 border-t border-slate-100">
-              <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-xs space-y-2">
-                <div className="flex items-center gap-2 font-bold text-slate-800">
-                  <ShieldCheck className="w-4 h-4 text-[#D45D79]" />
-                  <span>Real-Time Role-Based Access</span>
+            {/* Quick Backend Account Sign-In */}
+            <div className="mt-8 pt-6 border-t border-stone-100 space-y-3">
+              <div className="bg-stone-50 border border-stone-200/80 rounded-2xl p-4 text-xs space-y-3">
+                <div className="flex items-center gap-2 font-bold text-stone-800">
+                  <ShieldCheck className="w-4 h-4 text-[#B58938]" />
+                  <span>Quick Role Sign-In (Live PostgreSQL Accounts)</span>
                 </div>
-                <p className="text-slate-500 text-[11px] leading-relaxed">
-                  • <strong>Customers / Diners:</strong> Sign in with your registered email to open your dining dashboard, order food, and view live order status.
-                </p>
-                <p className="text-slate-500 text-[11px] leading-relaxed">
-                  • <strong>Kitchen Staff &amp; Admins:</strong> Sign in with your provisioned handle (e.g. <span className="font-mono text-slate-700">chef.mario</span>) and temporary 6-digit PIN or permanent password.
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {[
+                    { label: 'Customer', email: 'customer@example.com', pass: 'Customer@123' },
+                    { label: 'Kitchen Staff', email: 'staff@example.com', pass: 'Staff@123' },
+                    { label: 'Admin', email: 'admin@example.com', pass: 'Admin@123' },
+                  ].map((acc) => (
+                    <button
+                      key={acc.label}
+                      type="button"
+                      disabled={loading}
+                      onClick={() => {
+                        setEmail(acc.email);
+                        setPassword(acc.pass);
+                        performLogin(acc.email, acc.pass, true);
+                      }}
+                      className="px-3 py-2 rounded-xl bg-white border border-stone-200 hover:border-[#B58938] hover:bg-[#FBF7EE] text-left transition-all cursor-pointer"
+                    >
+                      <span className="font-bold text-stone-900 block">{acc.label}</span>
+                      <span className="text-[10px] text-stone-500 truncate block">{acc.email}</span>
+                    </button>
+                  ))}
+                </div>
+                <p className="text-stone-500 text-[11px] leading-relaxed">
+                  Or sign in with any newly registered guest account — orders sync across all browsers via PostgreSQL.
                 </p>
               </div>
             </div>
