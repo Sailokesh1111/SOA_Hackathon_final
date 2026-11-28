@@ -1,0 +1,111 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin RETAIN_FIRST
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns:
+              - "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+      routes:
+        - id: auth-route
+          uri: lb://user-service
+          predicates:
+            - Path=/api/auth/**
+
+        - id: user-route
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**
+
+        - id: menu-route
+          uri: lb://menu-service
+          predicates:
+            - Path=/api/menu/**
+
+        - id: order-route
+          uri: lb://order-service
+          predicates:
+            - Path=/api/orders/**
+
+        - id: user-docs-route
+          uri: lb://user-service
+          predicates:
+            - Path=/v3/api-docs/user-service/**
+          filters:
+            - RewritePath=/v3/api-docs/user-service(?<segment>/?.*), /v3/api-docs${segment}
+
+        - id: menu-docs-route
+          uri: lb://menu-service
+          predicates:
+            - Path=/v3/api-docs/menu-service/**
+          filters:
+            - RewritePath=/v3/api-docs/menu-service(?<segment>/?.*), /v3/api-docs${segment}
+
+        - id: order-docs-route
+          uri: lb://order-service
+          predicates:
+            - Path=/v3/api-docs/order-service/**
+          filters:
+            - RewritePath=/v3/api-docs/order-service(?<segment>/?.*), /v3/api-docs${segment}
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: User & Authentication Service (Port 8081)
+        url: /v3/api-docs/user-service
+      - name: Menu Management Service (Port 8082)
+        url: /v3/api-docs/menu-service
+      - name: Order & Kitchen Execution Service (Port 8083)
+        url: /v3/api-docs/order-service
+
+eureka:
+  client:
+    enabled: true
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://127.0.0.1:8761/eureka/,http://localhost:8761/eureka/
+    registry-fetch-interval-seconds: 5
+    instance-info-replication-interval-seconds: 10
+    initial-instance-info-replication-interval-seconds: 3
+    eureka-server-connect-timeout-seconds: 5
+    eureka-server-read-timeout-seconds: 5
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${random.value}
+    lease-renewal-interval-in-seconds: 10
+    lease-expiration-duration-in-seconds: 30
+
+logging:
+  level:
+    com.netflix.discovery.shared.transport.decorator.RetryableEurekaHttpClient: ERROR
+    com.netflix.discovery.shared.transport.decorator.RedirectingEurekaHttpClient: ERROR
+    com.netflix.discovery.DiscoveryClient: ERROR
+    com.netflix.discovery.InstanceInfoReplicator: ERROR
+
+jwt:
+  secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
