@@ -1,8 +1,23 @@
 import api from './api';
 
+const formatOrderTypeLabel = (orderType) => {
+  switch (orderType) {
+    case 'TAKEAWAY':
+      return 'Takeaway';
+    case 'DELIVERY':
+      return 'Delivery';
+    case 'DINE_IN':
+    default:
+      return 'Dine-In';
+  }
+};
+
 const normalizeOrder = (order) => {
   if (!order) return order;
   const resolvedId = order.id ?? order.orderId;
+  const orderType = order.orderType || 'DINE_IN';
+  const tableNumber = orderType === 'DINE_IN' ? (order.tableNumber ?? order.table ?? null) : null;
+  const kitchenNotes = order.kitchenNotes ?? order.notes ?? '';
   const items = Array.isArray(order.items)
     ? order.items.map((item) => ({
         ...item,
@@ -19,8 +34,11 @@ const normalizeOrder = (order) => {
     ...order,
     id: resolvedId,
     orderId: resolvedId,
-    tableNumber: order.tableNumber || order.table || 1,
-    diningType: 'Dine-In',
+    orderType,
+    tableNumber,
+    kitchenNotes,
+    notes: kitchenNotes,
+    diningType: formatOrderTypeLabel(orderType),
     items,
   };
 };
@@ -52,12 +70,16 @@ const notifyOrderChange = (order) => {
 
 export const orderApi = {
   createOrder: async (data) => {
-    const tableNum = data.tableNumber || 1;
-    const notes = data.notes || '';
+    const orderType = data.orderType || 'DINE_IN';
+    const tableNum = orderType === 'DINE_IN' ? (data.tableNumber || 1) : null;
+    const notes = (data.kitchenNotes ?? data.notes ?? '').trim();
 
     try {
       const formattedData = {
         userId: data.userId,
+        orderType,
+        ...(tableNum ? { tableNumber: tableNum } : {}),
+        ...(notes ? { kitchenNotes: notes } : {}),
         items: data.items.map((item) => ({
           itemId: item.itemId || item.id || item.menuItemId,
           menuItemId: item.itemId || item.id || item.menuItemId,
@@ -68,8 +90,9 @@ export const orderApi = {
       const response = await api.post('/api/orders', formattedData);
       const normalized = normalizeOrder({
         ...response.data,
-        tableNumber: tableNum,
-        notes,
+        orderType: response.data?.orderType || orderType,
+        tableNumber: response.data?.tableNumber ?? tableNum,
+        kitchenNotes: response.data?.kitchenNotes ?? notes,
       });
 
       // Also persist to local sync cache so staff and admin see it immediately
@@ -92,8 +115,10 @@ export const orderApi = {
           id: newId,
           orderId: newId,
           userId: data.userId || 101,
+          orderType,
           tableNumber: tableNum,
-          diningType: 'Dine-In',
+          diningType: formatOrderTypeLabel(orderType),
+          kitchenNotes: notes,
           notes,
           status: 'PLACED',
           createdAt: new Date().toISOString(),

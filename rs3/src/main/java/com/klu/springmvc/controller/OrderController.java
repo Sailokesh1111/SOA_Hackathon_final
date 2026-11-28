@@ -3,6 +3,7 @@ package com.klu.springmvc.controller;
 import com.klu.springmvc.dto.CreateOrderRequest;
 import com.klu.springmvc.dto.OrderResponse;
 import com.klu.springmvc.dto.UpdateStatusRequest;
+import com.klu.springmvc.model.OrderType;
 import com.klu.springmvc.service.OrderService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -49,8 +50,9 @@ public class OrderController {
     }
 
     @GetMapping
-    public ResponseEntity<List<OrderResponse>> getAllOrders() {
-        List<OrderResponse> orders = orderService.getAllOrders();
+    public ResponseEntity<List<OrderResponse>> getAllOrders(
+            @RequestParam(required = false) OrderType orderType) {
+        List<OrderResponse> orders = orderService.getAllOrders(orderType);
         return ResponseEntity.ok(orders);
     }
 

@@ -5,6 +5,7 @@ import com.klu.springmvc.dto.*;
 import com.klu.springmvc.model.Order;
 import com.klu.springmvc.model.OrderItem;
 import com.klu.springmvc.model.OrderStatus;
+import com.klu.springmvc.model.OrderType;
 import com.klu.springmvc.exception.ItemUnavailableException;
 import com.klu.springmvc.exception.ResourceNotFoundException;
 import com.klu.springmvc.exception.UnauthorizedOrderAccessException;
@@ -51,6 +52,14 @@ public class OrderServiceImpl implements OrderService {
         Order order = new Order();
         order.setUserId(effectiveUserId);
         order.setStatus(OrderStatus.PLACED);
+
+        OrderType effectiveType = request.getOrderType() != null ? request.getOrderType() : OrderType.DINE_IN;
+        order.setOrderType(effectiveType);
+        order.setTableNumber(effectiveType == OrderType.DINE_IN ? request.getTableNumber() : null);
+        String trimmedNotes = request.getKitchenNotes() != null && !request.getKitchenNotes().isBlank()
+                ? request.getKitchenNotes().trim()
+                : null;
+        order.setKitchenNotes(trimmedNotes);
 
         BigDecimal calculatedTotal = BigDecimal.ZERO;
 
@@ -118,8 +127,11 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<OrderResponse> getAllOrders() {
-        return orderRepository.findAllByOrderByCreatedAtDesc().stream()
+    public List<OrderResponse> getAllOrders(OrderType orderType) {
+        List<Order> orders = orderType != null
+                ? orderRepository.findByOrderTypeOrderByCreatedAtDesc(orderType)
+                : orderRepository.findAllByOrderByCreatedAtDesc();
+        return orders.stream()
                 .map(OrderResponse::fromEntity)
                 .collect(Collectors.toList());
     }

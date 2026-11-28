@@ -28,7 +28,8 @@ const OrderCard = ({ order, rolePrefix = 'customer' }) => {
               </span>
             </div>
             <p className="text-xs text-slate-500 mt-0.5">
-              {itemCount} {itemCount === 1 ? 'item' : 'items'}
+              {itemCount} {itemCount === 1 ? 'item' : 'items'} • {order.diningType || 'Dine-In'}
+              {order.orderType === 'DINE_IN' && order.tableNumber ? ` (Table #${order.tableNumber})` : ''}
             </p>
           </div>
         </div>

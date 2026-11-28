@@ -2,6 +2,7 @@ package com.klu.springmvc.dto;
 
 import com.klu.springmvc.model.Order;
 import com.klu.springmvc.model.OrderStatus;
+import com.klu.springmvc.model.OrderType;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -14,6 +15,9 @@ public class OrderResponse {
     private Long userId;
     private BigDecimal totalAmount;
     private OrderStatus status;
+    private OrderType orderType;
+    private Integer tableNumber;
+    private String kitchenNotes;
     private LocalDateTime createdAt;
     private List<OrderItemResponse> items;
 
@@ -21,10 +25,17 @@ public class OrderResponse {
     }
 
     public OrderResponse(Long orderId, Long userId, BigDecimal totalAmount, OrderStatus status, LocalDateTime createdAt, List<OrderItemResponse> items) {
+        this(orderId, userId, totalAmount, status, OrderType.DINE_IN, null, null, createdAt, items);
+    }
+
+    public OrderResponse(Long orderId, Long userId, BigDecimal totalAmount, OrderStatus status, OrderType orderType, Integer tableNumber, String kitchenNotes, LocalDateTime createdAt, List<OrderItemResponse> items) {
         this.orderId = orderId;
         this.userId = userId;
         this.totalAmount = totalAmount;
         this.status = status;
+        this.orderType = orderType != null ? orderType : OrderType.DINE_IN;
+        this.tableNumber = tableNumber;
+        this.kitchenNotes = kitchenNotes;
         this.createdAt = createdAt;
         this.items = items;
     }
@@ -41,6 +52,9 @@ public class OrderResponse {
                 order.getUserId(),
                 order.getTotalAmount(),
                 order.getStatus(),
+                order.getOrderType(),
+                order.getTableNumber(),
+                order.getKitchenNotes(),
                 order.getCreatedAt(),
                 itemResponses
         );
@@ -80,6 +94,30 @@ public class OrderResponse {
 
     public void setStatus(OrderStatus status) {
         this.status = status;
+    }
+
+    public OrderType getOrderType() {
+        return orderType;
+    }
+
+    public void setOrderType(OrderType orderType) {
+        this.orderType = orderType;
+    }
+
+    public Integer getTableNumber() {
+        return tableNumber;
+    }
+
+    public void setTableNumber(Integer tableNumber) {
+        this.tableNumber = tableNumber;
+    }
+
+    public String getKitchenNotes() {
+        return kitchenNotes;
+    }
+
+    public void setKitchenNotes(String kitchenNotes) {
+        this.kitchenNotes = kitchenNotes;
     }
 
     public LocalDateTime getCreatedAt() {

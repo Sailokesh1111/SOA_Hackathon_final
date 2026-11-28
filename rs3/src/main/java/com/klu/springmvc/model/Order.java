@@ -25,6 +25,16 @@ public class Order {
     @Column(nullable = false)
     private OrderStatus status;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "order_type", nullable = false)
+    private OrderType orderType = OrderType.DINE_IN;
+
+    @Column(name = "table_number")
+    private Integer tableNumber;
+
+    @Column(name = "kitchen_notes", length = 500)
+    private String kitchenNotes;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -47,6 +57,9 @@ public class Order {
         this.createdAt = LocalDateTime.now();
         if (this.status == null) {
             this.status = OrderStatus.PLACED;
+        }
+        if (this.orderType == null) {
+            this.orderType = OrderType.DINE_IN;
         }
     }
 
@@ -85,6 +98,30 @@ public class Order {
 
     public void setStatus(OrderStatus status) {
         this.status = status;
+    }
+
+    public OrderType getOrderType() {
+        return orderType;
+    }
+
+    public void setOrderType(OrderType orderType) {
+        this.orderType = orderType;
+    }
+
+    public Integer getTableNumber() {
+        return tableNumber;
+    }
+
+    public void setTableNumber(Integer tableNumber) {
+        this.tableNumber = tableNumber;
+    }
+
+    public String getKitchenNotes() {
+        return kitchenNotes;
+    }
+
+    public void setKitchenNotes(String kitchenNotes) {
+        this.kitchenNotes = kitchenNotes;
     }
 
     public LocalDateTime getCreatedAt() {

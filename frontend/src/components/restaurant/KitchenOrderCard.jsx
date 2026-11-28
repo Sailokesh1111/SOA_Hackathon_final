@@ -10,6 +10,8 @@ import {
   BellRing,
   CheckCheck,
   ChevronRight,
+  UtensilsCrossed,
+  FileText,
 } from 'lucide-react';
 
 const KitchenOrderCard = ({
@@ -51,13 +53,20 @@ const KitchenOrderCard = ({
           variant: 'success',
           icon: <BellRing className="w-3.5 h-3.5" />,
         };
-      case 'READY':
+      case 'READY': {
+        const readyLabel =
+          order.orderType === 'TAKEAWAY'
+            ? 'Hand Over'
+            : order.orderType === 'DELIVERY'
+            ? 'Dispatch Delivery'
+            : 'Serve to Table';
         return {
-          label: 'Serve to Table',
+          label: readyLabel,
           nextStatus: 'DELIVERED',
           variant: 'primary',
           icon: <CheckCheck className="w-3.5 h-3.5" />,
         };
+      }
       default:
         return null;
     }
@@ -83,6 +92,13 @@ const KitchenOrderCard = ({
               <Clock className="w-3 h-3 text-slate-400" />
               <span>{formatTimeAgo(order.createdAt) || formatDate(order.createdAt)}</span>
             </div>
+            <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-semibold">
+                <UtensilsCrossed className="w-2.5 h-2.5" />
+                {order.diningType || 'Dine-In'}
+                {order.orderType === 'DINE_IN' && order.tableNumber ? ` • Table #${order.tableNumber}` : ''}
+              </span>
+            </div>
           </div>
           <OrderStatusBadge status={status} size="sm" />
         </div>
@@ -102,6 +118,13 @@ const KitchenOrderCard = ({
             </div>
           ))}
         </div>
+
+        {(order.kitchenNotes || order.notes) && (
+          <div className="mb-3 p-2 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900 flex items-start gap-1.5">
+            <FileText className="w-3.5 h-3.5 text-amber-600 flex-shrink-0 mt-0.5" />
+            <span className="line-clamp-2">{order.kitchenNotes || order.notes}</span>
+          </div>
+        )}
       </div>
 
       {/* Action Footer */}

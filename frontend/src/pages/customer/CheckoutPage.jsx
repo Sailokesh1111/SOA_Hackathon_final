@@ -18,8 +18,15 @@ import {
   AlertCircle,
   ShoppingBag,
   UtensilsCrossed,
-  FileText
+  FileText,
+  Truck
 } from 'lucide-react';
+
+const ORDER_TYPES = [
+  { value: 'DINE_IN', label: 'Dine-In', desc: 'Serve to table', icon: UtensilsCrossed },
+  { value: 'TAKEAWAY', label: 'Takeaway', desc: 'Counter pickup', icon: ShoppingBag },
+  { value: 'DELIVERY', label: 'Delivery', desc: 'Doorstep drop-off', icon: Truck },
+];
 
 const CheckoutPage = () => {
   const { user } = useAuth();
@@ -27,6 +34,7 @@ const CheckoutPage = () => {
   const { success, error } = useToast();
   const navigate = useNavigate();
 
+  const [orderType, setOrderType] = useState('DINE_IN');
   const [tableNumber, setTableNumber] = useState('4');
   const [kitchenNotes, setKitchenNotes] = useState('');
   const [loading, setLoading] = useState(false);
@@ -57,7 +65,9 @@ const CheckoutPage = () => {
     try {
       const orderPayload = {
         userId: user?.userId || user?.id,
-        tableNumber: parseInt(tableNumber, 10) || 4,
+        orderType,
+        tableNumber: orderType === 'DINE_IN' ? (parseInt(tableNumber, 10) || 4) : null,
+        kitchenNotes: kitchenNotes.trim(),
         notes: kitchenNotes.trim(),
         items: items.map((item) => ({
           id: item.id || item.itemId,
@@ -72,7 +82,13 @@ const CheckoutPage = () => {
       const createdOrder = await orderApi.createOrder(orderPayload);
       clearCart();
       playRealtimeChime('orderPlaced');
-      success(`Order placed for Table #${tableNumber}! Dispatched to Kitchen Display.`);
+      const targetLabel =
+        orderType === 'DINE_IN'
+          ? `Table #${tableNumber}`
+          : orderType === 'TAKEAWAY'
+          ? 'Takeaway Pickup'
+          : 'Delivery';
+      success(`Order placed (${targetLabel})! Dispatched to Kitchen Display.`);
 
       const orderId = createdOrder.orderId || createdOrder.id;
       navigate(`/customer/orders/${orderId}`);
@@ -93,8 +109,8 @@ const CheckoutPage = () => {
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <PageHeader
-        title="Dine-In Table Order"
-        subtitle="Confirm your table number and fire order directly to kitchen prep stations"
+        title="Order Checkout"
+        subtitle="Choose your service mode, table assignment, and kitchen instructions"
         backUrl="/customer/cart"
       />
 
@@ -112,34 +128,68 @@ const CheckoutPage = () => {
         {/* Customer Information & Table Selection */}
         <div className="lg:col-span-7 space-y-6">
           
-          {/* Table Assignment Card */}
+          {/* Order Type, Table Assignment & Kitchen Notes Card */}
           <Card className="p-6 border-slate-200">
             <CardHeader
-              title="Table Assignment & Dining Details"
-              subtitle="Where our floor runners will serve your freshly prepared dishes"
+              title="Order Type &amp; Kitchen Details"
+              subtitle="Specify dining mode, table number, and special instructions for the kitchen"
             />
 
             <div className="py-4 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
-                  <UtensilsCrossed className="w-4 h-4 text-[#D45D79]" />
-                  <span>Select Your Dining Table Number</span>
+                <label className="block text-xs font-bold text-slate-700 mb-2">
+                  Order Type
                 </label>
-                <select
-                  value={tableNumber}
-                  onChange={(e) => setTableNumber(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#D45D79]/40 focus:border-[#D45D79]"
-                >
-                  {[...Array(25)].map((_, i) => (
-                    <option key={i + 1} value={i + 1}>
-                      Table #{i + 1} (Dine-In)
-                    </option>
-                  ))}
-                </select>
-                <p className="mt-1 text-[11px] text-slate-400">
-                  Matches your tabletop QR stand. Dishes will be served directly to this table.
-                </p>
+                <div className="grid grid-cols-3 gap-2.5">
+                  {ORDER_TYPES.map((opt) => {
+                    const Icon = opt.icon;
+                    const active = orderType === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setOrderType(opt.value)}
+                        className={`p-3 rounded-xl border text-left transition-all ${
+                          active
+                            ? 'border-[#D45D79] bg-[#D45D79]/5 ring-2 ring-[#D45D79]/20'
+                            : 'border-slate-200 hover:border-slate-300 bg-white'
+                        }`}
+                      >
+                        <Icon
+                          className={`w-4 h-4 mb-1 ${
+                            active ? 'text-[#D45D79]' : 'text-slate-400'
+                          }`}
+                        />
+                        <div className="text-xs font-bold text-slate-900">{opt.label}</div>
+                        <div className="text-[10px] text-slate-500">{opt.desc}</div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
+
+              {orderType === 'DINE_IN' && (
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                    <UtensilsCrossed className="w-4 h-4 text-[#D45D79]" />
+                    <span>Select Your Dining Table Number</span>
+                  </label>
+                  <select
+                    value={tableNumber}
+                    onChange={(e) => setTableNumber(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#D45D79]/40 focus:border-[#D45D79]"
+                  >
+                    {[...Array(25)].map((_, i) => (
+                      <option key={i + 1} value={i + 1}>
+                        Table #{i + 1} (Dine-In)
+                      </option>
+                    ))}
+                  </select>
+                  <p className="mt-1 text-[11px] text-slate-400">
+                    Matches your tabletop QR stand. Dishes will be served directly to this table.
+                  </p>
+                </div>
+              )}
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
@@ -148,6 +198,7 @@ const CheckoutPage = () => {
                 </label>
                 <textarea
                   rows={2}
+                  maxLength={500}
                   placeholder="e.g. Peanut allergy, extra lemon on side, crispy crust..."
                   value={kitchenNotes}
                   onChange={(e) => setKitchenNotes(e.target.value)}

@@ -196,6 +196,21 @@ const StaffOrderDetails = () => {
                 <span className="font-mono font-bold text-slate-900">User #{order.userId}</span>
               </div>
               <div className="flex justify-between">
+                <span className="text-slate-400">Order Type:</span>
+                <span className="font-semibold text-slate-900">
+                  {order.diningType || 'Dine-In'}
+                  {order.orderType === 'DINE_IN' && order.tableNumber ? ` • Table #${order.tableNumber}` : ''}
+                </span>
+              </div>
+              {(order.kitchenNotes || order.notes) && (
+                <div className="pt-1">
+                  <span className="text-slate-400 block mb-1">Kitchen Notes:</span>
+                  <span className="block p-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
+                    {order.kitchenNotes || order.notes}
+                  </span>
+                </div>
+              )}
+              <div className="flex justify-between">
                 <span className="text-slate-400">Received Time:</span>
                 <span>{formatDate(order.createdAt)}</span>
               </div>
