@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+
+  /* Rose Remedy Palette Exact Matches */
+  --color-roseremedy-rose: #FADADD;
+  --color-roseremedy-sage: #E2F0CB;
+  --color-roseremedy-mint: #C9E4DE;
+  --color-roseremedy-blush: #FFE5EC;
+  --color-roseremedy-primary: #D45D79;
+  --color-roseremedy-dark: #B84763;
+
+  /* Re-mapping blue classes to the Rose Remedy palette */
+  --color-blue-50: #FFF5F7;
+  --color-blue-100: #FFE5EC;
+  --color-blue-200: #FADADD;
+  --color-blue-300: #F7BAC7;
+  --color-blue-400: #EE8CA6;
+  --color-blue-500: #E06D8A;
+  --color-blue-600: #D45D79;
+  --color-blue-700: #B84763;
+  --color-blue-800: #93324B;
+  --color-blue-900: #6B2335;
+}
+
+@layer base {
+  :root {
+    --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth !important;
+    scroll-padding-top: 5rem;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-inter);
+    background-color: #FDFBFC;
+    color: #1E293B;
+    overflow-x: hidden;
+    scroll-behavior: smooth !important;
+  }
+
+  * {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom smooth scrollbar styled with Rose Remedy */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFE5EC;
+}
+::-webkit-scrollbar-thumb {
+  background: #FADADD;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D45D79;
+}
+
+/* Page Moving Animations */
+@keyframes pageMovingEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.995);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes navbarProgressSlide {
+  0% {
+    width: 0%;
+    opacity: 1;
+  }
+  50% {
+    width: 75%;
+    opacity: 1;
+  }
+  100% {
+    width: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-page-enter {
+  animation: pageMovingEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-navbar-progress {
+  animation: navbarProgressSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-subtle-float {
+  animation: subtleFloat 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
