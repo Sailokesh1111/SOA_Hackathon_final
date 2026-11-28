@@ -21,16 +21,15 @@ import {
 
 const Logo = () => (
   <div className="flex items-center gap-3 px-2 py-1">
-    <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm shadow-blue-500/20">
-      {/* plate + fork/spoon icon */}
-      <Utensils className="w-5 h-5 text-white" />
+    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#C2933C] to-[#71511B] text-[#FAF8F4] flex items-center justify-center shadow-sm shadow-[#B58938]/25">
+      <Utensils className="w-5 h-5 text-[#FAF8F4]" />
     </div>
     <div>
-      <span className="font-bold text-lg text-slate-900 tracking-tight block leading-none">
-        Bistro<span className="text-blue-600">Flow</span>
+      <span className="font-display font-bold text-xl text-stone-900 tracking-wide block leading-none">
+        Maison <span className="text-[#936C24]">Aurelia</span>
       </span>
-      <span className="text-[10px] text-slate-400 font-medium tracking-wide uppercase mt-0.5 block">
-        Kitchen & Ops SaaS
+      <span className="text-[9px] text-stone-400 font-semibold tracking-[0.2em] uppercase mt-1 block">
+        Five-Star Dining
       </span>
     </div>
   </div>

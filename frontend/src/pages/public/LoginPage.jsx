@@ -261,42 +261,42 @@ const LoginPage = () => {
 
 
   return (
-    <div className="min-h-screen bg-[#FDFBFC] text-slate-800 flex items-center justify-center p-4 sm:p-6 lg:p-8 selection:bg-[#FFE5EC] selection:text-[#D45D79]">
-      <div className="max-w-5xl w-full bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-all">
+    <div className="min-h-screen bg-[#FAF8F4] text-stone-800 flex items-center justify-center p-4 sm:p-6 lg:p-8 selection:bg-[#EAD59E] selection:text-stone-900">
+      <div className="max-w-5xl w-full bg-white rounded-3xl border border-stone-200/90 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-all">
         
         {/* ================= LEFT SIDE: Form & Demo Profiles ================= */}
-        <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-100">
+        <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone-100">
           <div>
             
             {/* Brand Logo Header */}
             <div className="flex items-center justify-between mb-8">
               <Link to="/" className="inline-flex items-center gap-2.5 group">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#D45D79] to-[#b84763] text-white flex items-center justify-center shadow-md shadow-[#D45D79]/20 group-hover:scale-105 transition-transform">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#C2933C] to-[#71511B] text-white flex items-center justify-center shadow-md shadow-[#B58938]/25 group-hover:scale-105 transition-transform">
                   <Utensils className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="font-extrabold text-lg text-slate-900 tracking-tight">
-                    Bistro<span className="text-[#D45D79]">Flow</span>
+                  <span className="font-display font-bold text-xl text-stone-900 tracking-wide">
+                    Maison <span className="text-[#936C24]">Aurelia</span>
                   </span>
                 </div>
               </Link>
 
               <Link
                 to="/"
-                className="text-xs font-semibold text-slate-500 hover:text-[#D45D79] transition-colors flex items-center gap-1"
+                className="text-xs font-semibold text-stone-500 hover:text-[#936C24] transition-colors flex items-center gap-1"
               >
-                <span>Back to Site</span>
+                <span>Back to Restaurant</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
             {/* Page Header (Target Copy) */}
             <div className="mb-6">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              <h1 className="font-display text-3xl sm:text-4xl font-bold text-stone-900 tracking-tight">
                 Welcome back
               </h1>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                Sign in to manage orders, kitchen tickets, and restaurant operations.
+              <p className="text-xs sm:text-sm text-stone-500 mt-1">
+                Sign in to manage dining orders, kitchen tickets, and restaurant operations.
               </p>
             </div>
 
@@ -446,7 +446,7 @@ const LoginPage = () => {
                 variant="primary"
                 size="lg"
                 disabled={lockoutSeconds > 0}
-                className="w-full mt-3 bg-[#D45D79] hover:bg-[#b84763] text-white font-bold text-sm shadow-md shadow-[#D45D79]/20"
+                className="w-full mt-3 bg-gradient-to-r from-[#C2933C] to-[#936C24] hover:brightness-110 text-white font-bold text-sm shadow-md shadow-[#B58938]/20"
                 isLoading={loading}
                 rightIcon={<ArrowRight className="w-4 h-4" />}
               >
@@ -476,8 +476,8 @@ const LoginPage = () => {
           <div className="pt-6 mt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
             <p>
               Don't have an account?{' '}
-              <Link to="/register" className="font-bold text-[#D45D79] hover:underline">
-                Create a diner account
+              <Link to="/register" className="font-bold text-[#936C24] hover:underline">
+                Create a guest account
               </Link>
             </p>
 

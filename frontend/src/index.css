@@ -2,31 +2,34 @@
 
 @theme {
   --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
 
-  /* Rose Remedy Palette Exact Matches */
-  --color-roseremedy-rose: #FADADD;
-  --color-roseremedy-sage: #E2F0CB;
-  --color-roseremedy-mint: #C9E4DE;
-  --color-roseremedy-blush: #FFE5EC;
-  --color-roseremedy-primary: #D45D79;
-  --color-roseremedy-dark: #B84763;
+  /* Maison Aurelia Five-Star Champagne Gold & Obsidian Palette */
+  --color-aurelia-ivory: #FAF8F4;
+  --color-aurelia-cream: #F3EEE5;
+  --color-aurelia-obsidian: #0D0E12;
+  --color-aurelia-charcoal: #171920;
+  --color-aurelia-gold: #B58938;
+  --color-aurelia-gold-light: #DFBF70;
+  --color-aurelia-gold-dark: #936C24;
 
-  /* Re-mapping blue classes to the Rose Remedy palette */
-  --color-blue-50: #FFF5F7;
-  --color-blue-100: #FFE5EC;
-  --color-blue-200: #FADADD;
-  --color-blue-300: #F7BAC7;
-  --color-blue-400: #EE8CA6;
-  --color-blue-500: #E06D8A;
-  --color-blue-600: #D45D79;
-  --color-blue-700: #B84763;
-  --color-blue-800: #93324B;
-  --color-blue-900: #6B2335;
+  /* Re-mapping blue classes to Champagne Gold so all portals share the 5-star palette */
+  --color-blue-50: #FBF7EE;
+  --color-blue-100: #F5EBCD;
+  --color-blue-200: #EAD59E;
+  --color-blue-300: #DFBF70;
+  --color-blue-400: #CE9F45;
+  --color-blue-500: #C2933C;
+  --color-blue-600: #B58938;
+  --color-blue-700: #936C24;
+  --color-blue-800: #71511B;
+  --color-blue-900: #4E3713;
 }
 
 @layer base {
   :root {
     --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
   }
 
   html {
@@ -37,8 +40,8 @@
 
   body {
     font-family: var(--font-inter);
-    background-color: #FDFBFC;
-    color: #1E293B;
+    background-color: #FAF8F4;
+    color: #1C1917;
     overflow-x: hidden;
     scroll-behavior: smooth !important;
   }
@@ -48,21 +51,25 @@
   }
 }
 
-/* Custom smooth scrollbar styled with Rose Remedy */
+.font-display {
+  font-family: var(--font-serif);
+}
+
+/* Custom smooth scrollbar styled with Champagne Gold */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FFE5EC;
+  background: #F3EEE5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #FADADD;
+  background: #DFBF70;
   border-radius: 9999px;
   transition: background-color 0.2s ease;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #D45D79;
+  background: #B58938;
 }
 
 /* Page Moving Animations */

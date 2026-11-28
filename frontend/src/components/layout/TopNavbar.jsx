@@ -53,7 +53,7 @@ const TopNavbar = ({ onOpenMobileMenu, title }) => {
       {/* Top Navbar Page Moving Progress Animation Bar */}
       <div
         key={location.pathname}
-        className="absolute bottom-0 left-0 h-[2.5px] bg-gradient-to-r from-[#D45D79] via-[#FADADD] to-[#10B981] animate-navbar-progress z-50 pointer-events-none shadow-xs"
+        className="absolute bottom-0 left-0 h-[2.5px] bg-gradient-to-r from-[#B58938] via-[#DFBF70] to-[#10B981] animate-navbar-progress z-50 pointer-events-none shadow-xs"
       />
 
       {/* Left: Mobile hamburger & Animated Page Title */}

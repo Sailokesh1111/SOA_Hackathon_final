@@ -1,12 +1,87 @@
 import api from './api';
 
+const DISH_GALLERY_MAP = [
+  {
+    match: ['chicken biryani', 'biryani'],
+    category: 'Royal Heritage',
+    imageUrl: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    match: ['paneer biryani', 'paneer'],
+    category: 'Royal Vegetarian',
+    imageUrl: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    match: ['fried rice'],
+    category: 'Wok & Spice',
+    imageUrl: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    match: ['dosa'],
+    category: 'South Indian Classics',
+    imageUrl: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    match: ['idly', 'idli'],
+    category: 'South Indian Classics',
+    imageUrl: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    match: ['pizza', 'margherita'],
+    category: 'Artisanal Hearth',
+    imageUrl: 'https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    match: ['burger'],
+    category: "Chef's Grill",
+    imageUrl: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    match: ['risotto'],
+    category: 'Signature Mains',
+    imageUrl: 'https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    match: ['ribeye', 'steak'],
+    category: 'Prime Cuts',
+    imageUrl: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    match: ['salmon'],
+    category: 'Coastal Catch',
+    imageUrl: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    match: ['soda', 'drink', 'mocktail', 'beverage'],
+    category: 'Cellar & Bar',
+    imageUrl: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80',
+  },
+];
+
+const DEFAULT_DISH_IMAGE =
+  'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80';
+
+const resolveDishMeta = (item) => {
+  const name = (item.name || '').toLowerCase();
+  const matched = DISH_GALLERY_MAP.find((entry) =>
+    entry.match.some((kw) => name.includes(kw))
+  );
+  return {
+    category: item.category || matched?.category || "Chef's Selection",
+    imageUrl: item.imageUrl || matched?.imageUrl || DEFAULT_DISH_IMAGE,
+  };
+};
+
 const normalizeItem = (item) => {
   if (!item) return item;
   const resolvedId = item.id ?? item.itemId;
+  const meta = resolveDishMeta(item);
   return {
     ...item,
     id: resolvedId,
     itemId: resolvedId,
+    category: meta.category,
+    imageUrl: meta.imageUrl,
   };
 };
 

@@ -73,15 +73,30 @@ const MenuDetails = () => {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-        {/* Left: Food Illustration Preview */}
+        {/* Left: Culinary Dish Photography */}
         <div className="md:col-span-6">
-          <Card className="p-8 bg-gradient-to-br from-slate-100 to-slate-200/50 flex flex-col items-center justify-center min-h-[300px]">
-            <div className="w-24 h-24 rounded-3xl bg-white shadow-xs flex items-center justify-center text-slate-400 mb-4">
-              <Utensils className="w-12 h-12 text-blue-600" />
+          <Card padding="p-0" className="overflow-hidden border-stone-200 shadow-md">
+            <div className="relative h-80 sm:h-96 bg-stone-900">
+              <img
+                src={item.imageUrl}
+                alt={item.name}
+                className={`w-full h-full object-cover ${!isAvailable ? 'grayscale opacity-75' : ''}`}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20" />
+              <div className="absolute top-4 left-4">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-100 bg-black/65 backdrop-blur-md px-3 py-1 rounded-full border border-amber-300/30">
+                  {item.category || "Chef's Selection"}
+                </span>
+              </div>
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                <span className="text-xs font-mono text-stone-200 bg-black/60 px-3 py-1 rounded-full border border-white/10">
+                  Course #{item.id}
+                </span>
+                <span className="text-xs font-medium text-amber-200">
+                  Prepared Fresh to Order
+                </span>
+              </div>
             </div>
-            <span className="text-xs font-mono text-slate-400 bg-white px-2.5 py-1 rounded-full border border-slate-200">
-              Menu Item ID #{item.id}
-            </span>
           </Card>
         </div>
 
