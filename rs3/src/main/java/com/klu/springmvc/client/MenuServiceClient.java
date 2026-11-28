@@ -5,7 +5,11 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@FeignClient(name = "menu-service")
+@FeignClient(
+        name = "menu-service",
+        configuration = FeignClientConfig.class,
+        fallbackFactory = MenuServiceFallbackFactory.class
+)
 public interface MenuServiceClient {
 
     @GetMapping("/api/menu/{id}")

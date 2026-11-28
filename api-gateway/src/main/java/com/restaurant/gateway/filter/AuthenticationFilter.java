@@ -85,7 +85,11 @@ public class AuthenticationFilter implements GlobalFilter, Ordered {
 
         String token = authHeader.substring(7);
         if (!jwtUtil.validateToken(token)) {
-            logger.warn("Unauthorized request to {}: Invalid or expired JWT token", path);
+            if (jwtUtil.isTokenExpired(token)) {
+                logger.warn("Unauthorized request to {}: JWT token has expired", path);
+                return onError(exchange, HttpStatus.UNAUTHORIZED, "JWT token has expired. Please sign in again.");
+            }
+            logger.warn("Unauthorized request to {}: Invalid JWT token", path);
             return onError(exchange, HttpStatus.UNAUTHORIZED, "Invalid or expired JWT token");
         }
 

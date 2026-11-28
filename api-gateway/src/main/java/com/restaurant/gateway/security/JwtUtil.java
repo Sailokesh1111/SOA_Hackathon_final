@@ -47,6 +47,20 @@ public class JwtUtil {
         return false;
     }
 
+    public boolean isTokenExpired(String token) {
+        try {
+            Jwts.parser()
+                    .verifyWith(key)
+                    .build()
+                    .parseSignedClaims(token);
+            return false;
+        } catch (ExpiredJwtException ex) {
+            return true;
+        } catch (Exception ex) {
+            return false;
+        }
+    }
+
     public Claims getClaims(String token) {
         return Jwts.parser()
                 .verifyWith(key)
