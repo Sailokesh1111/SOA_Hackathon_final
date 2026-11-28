@@ -1,0 +1,17 @@
+{
+  "name": "bistroflow-soa-project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BistroFlow - Multi-Channel Restaurant Management and Kitchen Execution System",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "install:all": "npm --prefix frontend install"
+  },
+  "keywords": [
+    "restaurant-management",
+    "kitchen-execution",
+    "kds",
+    "soa"
+  ]
+}
