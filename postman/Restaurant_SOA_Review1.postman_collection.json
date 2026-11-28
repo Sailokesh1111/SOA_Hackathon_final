@@ -280,7 +280,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"userId\": {{customer_id}},\n  \"items\": [\n    {\n      \"itemId\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"itemId\": 5,\n      \"quantity\": 1\n    }\n  ]\n}"
+              "raw": "{\n  \"userId\": {{customer_id}},\n  \"orderType\": \"DINE_IN\",\n  \"tableNumber\": 7,\n  \"kitchenNotes\": \"Medium spice, no peanuts\",\n  \"items\": [\n    {\n      \"itemId\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"itemId\": 5,\n      \"quantity\": 1\n    }\n  ]\n}"
             },
             "url": { "raw": "{{gateway_url}}/api/orders", "host": ["{{gateway_url}}"], "path": ["api", "orders"] }
           }
