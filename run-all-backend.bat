@@ -39,8 +39,6 @@ echo   API Gateway        : http://localhost:8080
 echo   User Service       : http://localhost:8081 (Swagger: /swagger-ui/index.html)
 echo   Menu Service       : http://localhost:8082 (Swagger: /swagger-ui/index.html)
 echo   Order Service      : http://localhost:8083 (Swagger: /swagger-ui/index.html)
-echo.
-echo Frontend is running on: http://localhost:5173
 echo ===============================================================================
 echo.
 pause

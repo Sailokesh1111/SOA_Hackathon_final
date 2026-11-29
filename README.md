@@ -1,6 +1,6 @@
 # SOA Restaurant Management System (`SOA PROJECT 3.1(02)`)
 
-Restaurant Management System built with Spring Boot Microservices, Eureka Service Discovery, Spring Cloud API Gateway, JWT Security, PostgreSQL, and React.
+Restaurant Management System built with Spring Boot Microservices, Eureka Service Discovery, Spring Cloud API Gateway, JWT Security, and PostgreSQL.
 
 ## Architecture
 - `eureka-server` (Port `8761`): Netflix Eureka Service Registry
@@ -8,7 +8,6 @@ Restaurant Management System built with Spring Boot Microservices, Eureka Servic
 - `rs1` (Port `8081`): User & Authentication Service (`user-service`)
 - `rs2` (Port `8082`): Menu Management Service (`menu-service`)
 - `rs3` (Port `8083`): Order & Kitchen Execution Service (`order-service`)
-- `frontend` (Port `5173`): React + Vite Frontend
 
 ## Team Responsibilities (3 Members)
 
@@ -27,13 +26,18 @@ Restaurant Management System built with Spring Boot Microservices, Eureka Servic
 - **Order Type, Table Number & Kitchen Notes (`rs3` + `frontend`):** Supports `DINE_IN` (Tables `#1`–`#25`), `TAKEAWAY`, and `DELIVERY`, dietary/kitchen instructions (`kitchenNotes`), and `?orderType=` filtering on `GET /api/orders`, surfaced in Guest Checkout, Kitchen Display Cards, and Order Details.
 - **Resilience4j Circuit Breaker & Feign Fallback (`rs3` → `rs2`):** `CustomFeignErrorDecoder` + `MenuServiceFallbackFactory` ensure `404` missing items return `404 Not Found` and downstream outages return `503 Service Unavailable`.
 - **JWT Security & Ownership Guards (`api-gateway`, `rs1`):** Explicit expired-token detection (`401`), `PUT /api/users/profile`, and user ownership enforcement on `GET /api/users/{id}` (`403`).
-- **Five-Star Fine Dining Frontend (`Maison Aurelia`):** Luxury React + Vite UI connected live to `api-gateway`, `rs1`, `rs2`, and `rs3` with cross-browser PostgreSQL sync.
+- **Docker Compose Deployment (`Dockerfile.backend`, `docker-compose.yml`):** Containerized deployment for PostgreSQL, `eureka-server`, `rs1`, `rs2`, `rs3`, and `api-gateway` with health checks and private bridge networking.
 - **Automated Test Suite (`run-tests.bat`):** 50 tests across `api-gateway` (8), `rs1` (16), `rs2` (10), and `rs3` (16) using JUnit 5, AssertJ, Mockito, MockMvc, and `@SpringBootTest` (H2 PostgreSQL mode).
 
-## Quick Start
+## Quick Start (Local)
 1. Ensure PostgreSQL is running on `localhost:5432` with database `restaurant_db` (`postgres` / `root`).
 2. Run `run-all-backend.bat` (or start services in STS: `eureka-server` -> `rs1` -> `rs2` -> `rs3` -> `api-gateway`).
-3. Install frontend packages once with `npm run install:all`, then run `start-frontend.bat`.
-4. Open Frontend: `http://localhost:5173`
-5. Open Swagger UI: `http://localhost:8080/swagger-ui.html`
-6. Open Eureka Dashboard: `http://localhost:8761`
+3. Open Unified Swagger UI: `http://localhost:8080/swagger-ui.html`
+4. Open Eureka Dashboard: `http://localhost:8761`
+
+## Docker Deployment
+```bash
+docker compose up --build -d
+```
+- Combined API Gateway & Swagger UI: `http://localhost:8080/swagger-ui.html`
+- Eureka Dashboard: `http://localhost:8761`

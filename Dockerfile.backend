@@ -1,0 +1,24 @@
+# Multi-stage Maven + Java 21 runtime image for any backend microservice module
+FROM maven:3.9.9-eclipse-temurin-21 AS builder
+WORKDIR /build
+
+COPY pom.xml .
+COPY eureka-server/pom.xml eureka-server/pom.xml
+COPY api-gateway/pom.xml api-gateway/pom.xml
+COPY rs1/pom.xml rs1/pom.xml
+COPY rs2/pom.xml rs2/pom.xml
+COPY rs3/pom.xml rs3/pom.xml
+
+COPY eureka-server/src eureka-server/src
+COPY api-gateway/src api-gateway/src
+COPY rs1/src rs1/src
+COPY rs2/src rs2/src
+COPY rs3/src rs3/src
+
+ARG MODULE
+RUN mvn -B -pl ${MODULE} -am package -DskipTests && cp ${MODULE}/target/*.jar /app.jar
+
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+COPY --from=builder /app.jar app.jar
+ENTRYPOINT ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=75.0", "-jar", "app.jar"]

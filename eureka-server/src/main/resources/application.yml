@@ -7,13 +7,13 @@ spring:
 
 eureka:
   instance:
-    hostname: 127.0.0.1
+    hostname: ${EUREKA_HOSTNAME:127.0.0.1}
     prefer-ip-address: true
   client:
     register-with-eureka: false
     fetch-registry: false
     service-url:
-      defaultZone: http://127.0.0.1:${server.port}/eureka/
+      defaultZone: http://${EUREKA_HOSTNAME:127.0.0.1}:${server.port}/eureka/
   server:
     enable-self-preservation: false
     eviction-interval-timer-in-ms: 5000

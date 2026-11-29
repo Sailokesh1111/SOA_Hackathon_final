@@ -20,12 +20,7 @@ SOA PROJECT 3.1(02)/
 *.swp
 *~.nib
 
-# Node / React Frontend
-frontend/node_modules/
-frontend/dist/
-frontend/.env.local
-npm-debug.log*
-
-# OS
+# OS & Environment Secrets
+.env
 .DS_Store
 Thumbs.db

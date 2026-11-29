@@ -1,0 +1,11 @@
+.git
+.metadata
+.settings
+*/.settings
+.vscode
+*/target
+target
+frontend
+SOA PROJECT 3.1(02)
+*.log
+*.bat
