@@ -6,6 +6,9 @@ spring:
     name: api-gateway
   cloud:
     gateway:
+      httpclient:
+        connect-timeout: 15000
+        response-timeout: 30s
       discovery:
         locator:
           enabled: true
@@ -82,21 +85,31 @@ springdoc:
       - name: Order & Kitchen Execution Service (Port 8083)
         url: /v3/api-docs/order-service
 
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
 eureka:
   client:
     enabled: true
     register-with-eureka: true
     fetch-registry: true
     service-url:
-      defaultZone: ${EUREKA_URL:http://127.0.0.1:8761/eureka/,http://localhost:8761/eureka/}
+      defaultZone: ${EUREKA_URL:${EUREKA_SCHEME:http}://${EUREKA_HOST:127.0.0.1}:${EUREKA_PORT:8761}/eureka/}
     registry-fetch-interval-seconds: 5
     instance-info-replication-interval-seconds: 10
     initial-instance-info-replication-interval-seconds: 3
-    eureka-server-connect-timeout-seconds: 5
-    eureka-server-read-timeout-seconds: 5
+    eureka-server-connect-timeout-seconds: 10
+    eureka-server-read-timeout-seconds: 10
   instance:
     prefer-ip-address: ${EUREKA_PREFER_IP:true}
-    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:${RENDER_EXTERNAL_HOSTNAME:localhost}}
+    non-secure-port: ${EUREKA_NON_SECURE_PORT:${server.port}}
+    non-secure-port-enabled: ${EUREKA_NON_SECURE_PORT_ENABLED:true}
+    secure-port: ${EUREKA_SECURE_PORT:443}
+    secure-port-enabled: ${EUREKA_SECURE_PORT_ENABLED:false}
     instance-id: ${spring.application.name}:${random.value}
     lease-renewal-interval-in-seconds: 10
     lease-expiration-duration-in-seconds: 30

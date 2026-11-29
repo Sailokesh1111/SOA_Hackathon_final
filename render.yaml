@@ -1,0 +1,199 @@
+databases:
+  - name: restaurant-postgres
+    databaseName: restaurant_db
+    user: restaurant_user
+    plan: free
+    region: oregon
+
+services:
+  - type: web
+    name: restaurant-eureka
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerContext: .
+    dockerfilePath: ./eureka-server/Dockerfile
+    healthCheckPath: /actuator/health/liveness
+    envVars:
+      - key: EUREKA_PREFER_IP
+        value: "false"
+
+  - type: web
+    name: restaurant-user-service
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerContext: .
+    dockerfilePath: ./rs1/Dockerfile
+    healthCheckPath: /actuator/health/liveness
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: restaurant-postgres
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: restaurant-postgres
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: restaurant-postgres
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: restaurant-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: restaurant-postgres
+          property: password
+      - key: EUREKA_SCHEME
+        value: "https"
+      - key: EUREKA_HOST
+        fromService:
+          type: web
+          name: restaurant-eureka
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: EUREKA_PORT
+        value: "443"
+      - key: EUREKA_PREFER_IP
+        value: "false"
+      - key: EUREKA_NON_SECURE_PORT_ENABLED
+        value: "false"
+      - key: EUREKA_SECURE_PORT_ENABLED
+        value: "true"
+      - key: EUREKA_SECURE_PORT
+        value: "443"
+      - key: JWT_SECRET
+        generateValue: true
+
+  - type: web
+    name: restaurant-menu-service
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerContext: .
+    dockerfilePath: ./rs2/Dockerfile
+    healthCheckPath: /actuator/health/liveness
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: restaurant-postgres
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: restaurant-postgres
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: restaurant-postgres
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: restaurant-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: restaurant-postgres
+          property: password
+      - key: EUREKA_SCHEME
+        value: "https"
+      - key: EUREKA_HOST
+        fromService:
+          type: web
+          name: restaurant-eureka
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: EUREKA_PORT
+        value: "443"
+      - key: EUREKA_PREFER_IP
+        value: "false"
+      - key: EUREKA_NON_SECURE_PORT_ENABLED
+        value: "false"
+      - key: EUREKA_SECURE_PORT_ENABLED
+        value: "true"
+      - key: EUREKA_SECURE_PORT
+        value: "443"
+
+  - type: web
+    name: restaurant-order-service
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerContext: .
+    dockerfilePath: ./rs3/Dockerfile
+    healthCheckPath: /actuator/health/liveness
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: restaurant-postgres
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: restaurant-postgres
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: restaurant-postgres
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: restaurant-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: restaurant-postgres
+          property: password
+      - key: EUREKA_SCHEME
+        value: "https"
+      - key: EUREKA_HOST
+        fromService:
+          type: web
+          name: restaurant-eureka
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: EUREKA_PORT
+        value: "443"
+      - key: EUREKA_PREFER_IP
+        value: "false"
+      - key: EUREKA_NON_SECURE_PORT_ENABLED
+        value: "false"
+      - key: EUREKA_SECURE_PORT_ENABLED
+        value: "true"
+      - key: EUREKA_SECURE_PORT
+        value: "443"
+
+  - type: web
+    name: restaurant-api-gateway
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerContext: .
+    dockerfilePath: ./api-gateway/Dockerfile
+    healthCheckPath: /actuator/health/liveness
+    envVars:
+      - key: EUREKA_SCHEME
+        value: "https"
+      - key: EUREKA_HOST
+        fromService:
+          type: web
+          name: restaurant-eureka
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: EUREKA_PORT
+        value: "443"
+      - key: EUREKA_PREFER_IP
+        value: "false"
+      - key: EUREKA_NON_SECURE_PORT_ENABLED
+        value: "false"
+      - key: EUREKA_SECURE_PORT_ENABLED
+        value: "true"
+      - key: EUREKA_SECURE_PORT
+        value: "443"
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: restaurant-user-service
+          envVarKey: JWT_SECRET
